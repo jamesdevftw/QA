@@ -18,15 +18,21 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
-          cache-dependency-path: UI/package-lock.json
+          cache-dependency-path: |
+            UI/package-lock.json
+            API/pact-api-tests/package-lock.json
 
-      - name: Install UI dependencies
-        working-directory: UI
+      - name: Install API dependencies
+        working-directory: API
         run: npm ci
 
       - name: Run API tests
         working-directory: API/pact-api-tests
         run: npm run test
+
+      - name: Install UI dependencies
+        working-directory: UI
+        run: npm ci
 
       - name: Run Cypress tests
         working-directory: UI
