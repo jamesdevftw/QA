@@ -3,13 +3,13 @@ describe('BlazeDemo Application', () => {
       return false;
     });
 
-    
+
   beforeEach(() => {
     cy.visit('https://blazedemo.com/index.php')
   });
 
   it('travel', function() {
-      cy.contains('Find Flights').click()
+      cy.contains('Find Fflights').click()
       cy.contains('Flights from Paris to Buenos Aires:').should('be.visible');
   });
 
