@@ -1,4 +1,4 @@
-name: Run Cypress Tests in UI
+name: Run API and Cypress Tests
 
 on:
   push:
@@ -9,9 +9,6 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: UI
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,8 +20,14 @@ jobs:
           cache: 'npm'
           cache-dependency-path: UI/package-lock.json
 
-      - name: Install dependencies
+      - name: Install UI dependencies
+        working-directory: UI
         run: npm ci
 
+      - name: Run API tests
+        working-directory: API/pact-api-tests
+        run: npm run test
+
       - name: Run Cypress tests
+        working-directory: UI
         run: npm run cy:run
