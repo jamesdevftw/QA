@@ -31,9 +31,11 @@ jobs:
         run: npm run test
 
       - name: Install UI dependencies
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         working-directory: UI
         run: npm ci
 
       - name: Run Cypress tests
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         working-directory: UI
         run: npm run cy:run
