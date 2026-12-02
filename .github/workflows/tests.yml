@@ -23,7 +23,7 @@ jobs:
             API/pact-api-tests/package-lock.json
 
       - name: Install API dependencies
-        working-directory: API
+        working-directory: API/pact-api-tests
         run: npm ci
 
       - name: Run API tests
