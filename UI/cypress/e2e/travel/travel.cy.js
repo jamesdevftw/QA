@@ -3,6 +3,7 @@ describe('BlazeDemo Application', () => {
       return false;
     });
 
+    
   beforeEach(() => {
     cy.visit('https://blazedemo.com/index.php')
   });
